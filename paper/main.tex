@@ -1,0 +1,331 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs}
+\usepackage[margin=1.08in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}[section]
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\dist}[1]{\left\|#1\right\|_{\mathbb R/\mathbb Z}}
+\title{Uniform Pointwise Fourier Decay for Supercritical Tilted 3-Adic Syracuse Measures}
+\author{Syed Abdur Rehman Ali\\[3pt]\small ORCID \href{https://orcid.org/0009-0004-6611-2918}{0009-0004-6611-2918}}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $a_i$ be independent positive geometric variables with mean
+$\alpha$. We prove that for every $\alpha>\log_2 3$ the primitive
+Fourier coefficients of the depth-$d$ Syracuse law are uniformly
+$O_\alpha(d^{-\gamma})$ for some $\gamma>0$. The proof pairs two
+orders of a two-step path at a stopping scale and uses a $2$-adic
+valuation overshoot to reach such a scale with probability bounded
+away from zero. For $\alpha=2,1.85,1.77,1.65$ we supply explicit rational
+exponents with prefactor $2$ and independently checkable interval
+certificates. The conclusion concerns pointwise Fourier decay of the
+random Syracuse law. Weighted-shell summability, convergence of
+densities in total variation, and natural-density assertions about
+integer Collatz orbits are separate questions.
+\end{abstract}
+
+\section{Introduction}
+For $0<p<1$, write $q=1-p$ and let $\Pp(a_i=a)=pq^{a-1}$ for
+$a\in\{1,2,\dots\}$. The mean is $\alpha=1/p$. The tilted
+parameterization is
+\[
+ q=2^{-1-\vartheta},\qquad
+ p=1-2^{-1-\vartheta},\qquad
+ \mathcal M(\vartheta)=\frac{3^{\vartheta}}{2^{1+\vartheta}-1}.
+\]
+Here $\vartheta$ is the tilt parameter, distinct from the stopping
+fraction $\theta$ used below. At $\vartheta=0$ the law is Tao's
+geometric law. Tao's Proposition~1.17 gives decay faster than every
+inverse power of depth for primitive frequencies at that parameter
+\cite{tao}. The exponent here is weaker at $\alpha=2$. Its role is
+to supply an elementary argument throughout the supercritical
+mean range $\alpha>\log_2 3$, including positive tilts.
+
+On the positive-tilt interval corresponding to
+$\log_2 3<\alpha<2$, the moment factor $\mathcal M(\vartheta)$ is
+strictly less than one. Indeed
+$2^{1+\vartheta}>1+3^{\vartheta}$ for $0<\vartheta<1$ by strict
+concavity of $x^{\vartheta}$ and the midpoint identity
+$(1+3)/2=2$. The geometric source entropy in nats is
+$H_1=-\log p-(q/p)\log q$. It exceeds $\log 3$ when
+$\alpha>\alpha_{\rm ent}\approx1.641794$, where
+$\alpha_{\rm ent}$ is the unique solution to
+$\alpha\log\alpha-(\alpha-1)\log(\alpha-1)=\log3$.
+The theorem covers the contracting, entropy-above-$\log 3$ range
+$\alpha_{\rm ent}<\alpha<2$, and the proof does not use the entropy
+condition.
+
+\begin{theorem}\label{thm:main}
+For every fixed $\alpha>\log_2 3$ there is $\gamma>0$ such that the
+Syracuse law defined in Section~\ref{sec:walk} satisfies
+\[
+ \max_{\substack{\xi\bmod 3^d\\3\nmid\xi}}
+ |\phi_d(\xi)|\le 2d^{-\gamma}\qquad(d\ge1).
+\]
+For $\alpha=2$, $1.85$, $1.77$, and $1.65$, one may take
+$\gamma=0.000944150$, $0.000885533$, $0.000823384$, and $0.000636015$, respectively.
+The displayed finite decimals are exact rational choices.
+\end{theorem}
+
+\section{Backward frequency walk}\label{sec:walk}
+Define $R_0=0$ and use the recurrence
+$R_j\equiv2^{-a_j}(3R_{j-1}+1)\pmod{3^j}$.
+For $j\ge1$, its law $\mu_j$ is supported on the units. Write
+$e(t)=\ee^{2\pi i t}$ and
+$\phi_j(\xi)=\E e(\xi R_j/3^j)$. Inverses of $2$ in a phase
+are modulo the denominator of that phase. Independence gives
+\begin{equation}\label{eq:rec}
+ \phi_d(\eta)=\sum_{a\ge1}pq^{a-1}
+ e\!\left(\frac{2^{-a}\eta}{3^d}\right)
+ \phi_{d-1}(2^{-a}\eta\bmod3^{d-1}).
+\end{equation}
+At level zero set $\phi_0(0)=1$. For primitive frequencies write
+$M(d)=\max_{3\nmid\eta}|\phi_d(\eta)|$ for $d\ge1$.
+The triangle inequality in \eqref{eq:rec} gives
+$M(d)\le M(d-1)$ for $d\ge2$.
+
+Draw the exponents in the order in which \eqref{eq:rec} reads
+them. At starting scale $d$, let $A_t=\sum_{j=1}^t a_j$ and
+$\eta_t=2^{-A_t}\eta\bmod3^{d-t}$, for $t<d$. For
+$0<\varepsilon<1/8$, the bad set consists of frequencies with
+$\dist{\eta/3^d}<\varepsilon$ or
+$\dist{2^{-1}\eta/3^d}<\varepsilon$. It is contained in
+\[
+ \widetilde B_d(\varepsilon)=\{\eta:3\nmid\eta,             \dist{\eta/3^d}<2\varepsilon\}.
+\]
+In the second case, doubling the short representative gives a
+representative shorter than $2\varepsilon3^d$. Call the complement
+within the units $\widetilde G_d(\varepsilon)$. On this complement
+$\dist{2^{-1}\eta/3^d}\ge\varepsilon$. Doubling on the circle
+increases distance by at most a factor of two, hence
+\begin{equation}\label{eq:separation}
+ \dist{2^{-2}\eta/3^d}\ge\varepsilon/2.
+\end{equation}
+
+For $t<d$, denote by $Z_t$ the product of the first $t$ phase
+factors in \eqref{eq:rec}, with $Z_0=1$. Then
+$Z_t\phi_{d-t}(\eta_t)$ is the conditional expectation of the
+full phase product given $\mathcal F_t=\sigma(a_1,\dots,a_t)$.
+This follows by applying \eqref{eq:rec} to the fresh exponents.
+Consequently, at any stopping time $\sigma\le d-1$,
+\begin{equation}\label{eq:stop}
+ \phi_d(\eta)=\E[Z_\sigma\phi_{d-\sigma}(\eta_\sigma)].
+\end{equation}
+One can also obtain \eqref{eq:stop} by partitioning over the finitely
+many events $\{\sigma=t\}$. In either derivation, $|Z_\sigma|=1$.
+
+\section{Two-step cancellation at a stopping scale}
+\begin{lemma}\label{lem:pair}
+If $s\ge3$ and $\eta\in\widetilde G_s(\varepsilon)$, then
+\[
+ |\phi_s(\eta)|\le(1-\delta)M(s-2),\qquad
+ \delta=2p^2q\bigl(1-\cos(\pi\varepsilon/2)\bigr)>0.
+\]
+The same bound applies to the continuation at a stopping time
+with such a state and sufficient remaining depth.
+\end{lemma}
+\begin{proof}
+Expand \eqref{eq:rec} twice. For a pair $(a,b)$ the total phase
+at modulus $3^s$ is $\eta(2^{-a}+3\cdot2^{-a-b})$, and the
+terminal frequency at modulus $3^{s-2}$ is $2^{-a-b}\eta$.
+The pairs $(1,2)$ and $(2,1)$ have the same terminal frequency
+and the same probability $p^2q$. The difference of their phase
+arguments is $2^{-2}\eta/3^s$. By \eqref{eq:separation},
+the magnitude of the sum of these phase factors is at most
+$2\cos(\pi\varepsilon/2)$. The other pairs have total probability
+$1-2p^2q$, and their terminal frequencies are primitive. Bounding
+their continuations by $M(s-2)$ proves the inequality. At a
+stopping time, both exponents in the pair are drawn after arrival.
+Conditional on the past they retain their original joint law.
+\end{proof}
+
+\section{Uniform escape by a valuation overshoot}
+Assume that $\eta\in\widetilde B_d(\varepsilon)$. Its short
+signed representative $u_0$ is unique, nonzero, and prime to
+$3$. Set $k_0=v_2(u_0)$, using the valuation of $|u_0|$ when
+$u_0<0$. Then $k_0<d\log_2 3$. Define
+$T=\min\{t\ge1:A_t>k_0\}$ and let $\tau$ be the first good
+visit among the scales of positive depth, with $\tau=\infty$
+if there is none. In the estimates below the comparison with
+$\tau$ is always made at a time at most $H<d$.
+
+\begin{lemma}[Literal division before the overshoot]\label{lem:literal}
+Suppose $0<\varepsilon<1/6$. Until the first good visit or
+the overshoot, the signed representative at time $t$ is
+$u_0/2^{A_t}$. A nonovershooting transition from a bad state
+cannot cross the midpoint of the new modulus.
+\end{lemma}
+\begin{proof}
+If the current modulus is $3N$ and the representative $u$ is bad,
+$|u|<6\varepsilon N$. A nonovershooting step divides this integer
+by $2^a$ for $a\ge1$. The quotient has absolute value
+less than $3\varepsilon N<N/2$, so it is the signed
+representative at modulus $N$. If its absolute value is at least
+$2\varepsilon N$, the next state is good. Iterating this argument
+gives the claim. The signed convention includes negative starts.
+\end{proof}
+
+\begin{lemma}[Conditional overshoot law]\label{lem:overshoot}
+On a crossing at time $t$, conditional on $\mathcal F_{t-1}$,
+$A_{t-1}\le k_0$ and $a_t>k_0-A_{t-1}$, the overshoot
+$b=A_t-k_0$ has probability $pq^{j-1}$ at $j\ge1$. The same law
+applies when restricting the past to no good visit before time $t$.
+\end{lemma}
+\begin{proof}
+On the specified past set put $r=k_0-A_{t-1}\ge0$. Independence
+and $\Pp(a_t>r)=q^r$ give
+$\Pp(a_t-r=j\mid\mathcal F_{t-1},a_t>r)=pq^{j-1}$.
+The restriction to no good visit at times $0,\dots,t-1$ is
+$\mathcal F_{t-1}$-measurable. It imposes no restriction on $b$.
+The event of being good \emph{at} the crossing is not used as a
+conditioning event in this calculation.
+\end{proof}
+
+\begin{lemma}[Escape with positive probability]\label{lem:escape}
+Take $\varepsilon=1/10$ and an integer $1\le H<d$. For a bad
+start,
+\begin{equation}\label{eq:escape}
+ \Pp(\tau\le\min(T,H))\ge
+ p-\Pp(A_H\le d\log_2 3).
+\end{equation}
+\end{lemma}
+\begin{proof}
+First consider a crossing at time $t\le H$ with no earlier
+good visit. Write $3N=3^{d-t+1}$ for the old modulus and
+$u=2^r v$ for the signed representative in
+Lemma~\ref{lem:literal}, with $v$ odd and $r=k_0-A_{t-1}$.
+Then $|v|<6\varepsilon N$. If the new representative $z$ is
+bad, we have $|z|<2\varepsilon N$ and
+$2^b z=v+jN$ for an odd integer $j$. In particular,
+\[
+ 1\le |j|\le (2^b|z|+|v|)/N<2\varepsilon(2^b+3).
+\]
+At $b=1$ the rightmost quantity equals $1$, a contradiction
+with the strict inequality. Thus each crossing without an earlier
+good visit gives escape with conditional probability at least $p$.
+More explicitly, sum over the disjoint crossing times $t\le H$.
+At each time the probability of still being bad at the crossing is
+at most $q$ times the probability of crossing there without an
+earlier good visit, by Lemma~\ref{lem:overshoot}. On the remaining
+event $T>H$ the failure probability is at most
+$\Pp(A_H\le k_0)\le\Pp(A_H\le d\log_2 3)$.
+This proves \eqref{eq:escape}.
+\end{proof}
+
+\section{Induction in the depth}
+Fix $\alpha>\log_2 3$, put $L=\log_2 3$, and choose a rational
+fraction $L/\alpha<\theta<1$. Set $H=\lfloor\theta d\rfloor$.
+For $x\in(0,1)$ define $\mu(x)=\E x^{a_1}=px/(1-qx)$ and
+\[
+ \kappa(x)=\theta\log\mu(x)-L\log x.
+\]
+By the lower floor inequality $H\ge\theta d-1$ and
+$\mu(x)<1$, Markov's inequality gives
+\begin{equation}\label{eq:tail}
+ \Pp(A_H\le Ld)\le x^{-Ld}\mu(x)^H
+ \le \mu(x)^{-1}\exp(d\kappa(x)).
+\end{equation}
+As a function of $\log x$, $\kappa$ vanishes at $x=1$ with
+derivative $\theta\alpha-L>0$. Thus a rational $x<1$ sufficiently
+close to $1$ has $\kappa(x)<0$. Set
+$f_d=q+\mu(x)^{-1}\exp(d\kappa(x))$.
+
+Take $d$ large enough that $d-H-2\ge1$, $H\ge1$, and $f_d<1$.
+At a good start use Lemma~\ref{lem:pair} at time zero.
+Otherwise stop at $\sigma=\min(\tau,T,H)$. On success
+$\{\tau\le\min(T,H)\}$, including ties, apply the pairing at
+$\sigma=\tau$. On failure take the triangle bound at the
+\emph{actual} stopping depth $d-\sigma$. In particular if the
+overshoot occurs before the horizon and remains bad, the future is
+still available from that earlier depth. In both cases, after any
+pairing at least $d-H-2$ scales remain. Equation~\eqref{eq:stop},
+Lemma~\ref{lem:escape}, and monotonicity of $M$ give
+\begin{equation}\label{eq:mainrecur}
+ M(d)\le \bigl(1-\delta(1-f_d)\bigr)M(d-H-2).
+\end{equation}
+The same estimate follows by applying the induction hypothesis
+directly to each continuation. The coefficient in \eqref{eq:mainrecur}
+is the weighted average of $1-\delta$ on successful trajectories
+and $1$ on failures, bounded using $f_d$.
+
+By the upper floor inequality $H\le\theta d$, the remaining
+fraction of depth is at least $1-\theta-2/d$. The sufficient
+induction condition for a power bound is therefore
+\begin{equation}\label{eq:coef}
+ \bigl(1-\delta(1-f_d)\bigr)(1-\theta-2/d)^{-\gamma}<1.
+\end{equation}
+The limiting first factor is $1-\delta p<1$. First choose
+$\gamma_1>0$ small enough that the limiting product for $\gamma_1$
+is strictly below one. Then choose $d_0$ sufficiently large that
+\eqref{eq:coef} holds at $d_0$ and the remaining depth is positive.
+Both factors are positive and nonincreasing for $d\ge d_0$;
+therefore the estimate persists. If needed, reduce
+$\gamma_1$ to some $0<\gamma\le\gamma_1$ with
+$\gamma\log d_0\le\log2$. This reduction preserves
+\eqref{eq:coef} and yields $2d^{-\gamma}\ge1$ for
+$d\le d_0$. Now $M(d)\le1$ supplies the base range.
+Each application of \eqref{eq:mainrecur} uses a strictly smaller
+positive depth, so strong induction proves Theorem~\ref{thm:main}.
+
+\section{Verification and remaining estimates}
+All four certificates use $\varepsilon=1/10$. The table gives
+rational choices of $\theta$ and $\gamma$ and outward upper bounds for
+$f_{d_0}$ and the multiplier in \eqref{eq:coef}.
+\begin{center}
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+$\alpha$ & $\theta$ & $\gamma$ & $d_0$ & $f_{d_0}$ upper & multiplier upper\\
+\midrule
+2.00 & 0.7945 & 0.000944150 & 1048576 & 0.504575 & 0.999968\\
+1.85 & 0.8590 & 0.000885533 & 1048576 & 0.460552 & 0.999950\\
+1.77 & 0.8975 & 0.000823384 & 1048576 & 0.438718 & 0.999955\\
+1.65 & 0.9630 & 0.000636015 & 524288 & 0.411515 & 0.999998\\
+\bottomrule
+\end{tabular}
+\end{center}
+The file \texttt{verify/certificates.json} stores the rational
+Chernoff choices, phase loss lower bounds, and rate and multiplier
+upper bounds. With Python and \texttt{mpmath} installed, run
+\texttt{python verify/verify\_theorem.py} from the repository
+root. Interval arithmetic checks \eqref{eq:tail}, the base
+inequality, and \eqref{eq:coef} at $d_0$. The analytic monotonicity
+then supplies all greater depths. The verifier independently
+checks finite escape probabilities at depths $6$ and $7$ and
+primitive Fourier bounds at depths $1$ through $8$ using exact integer
+residue counts with an explicit geometric tail allowance. For
+the Fourier check, the three lifts of a residue modulo $3^{d-1}$
+differ at a primitive frequency by cube roots of unity.
+Removing the smallest common count from the three lifts leaves
+the Fourier coefficient unchanged, and the remaining total mass
+bounds its magnitude. The finite controls are supplementary to
+the proof and to the interval certification at $d_0$.
+
+The stopping horizon is a constant fraction of the remaining
+depth, so this induction charges a loss at only logarithmically many
+scales. A bound on the lower tail of the number of disjoint good
+visits could allow losses at order $d$ scales instead. Another
+question is whether the primitive shell energies of the
+Lindley-pruned tilted laws are summable. A uniform pointwise
+polynomial estimate alone supplies no such bound because the number
+of primitive frequencies is exponential in depth. At $\alpha=2$,
+super-polynomial pointwise decay is known from \cite{tao}.
+The present argument leaves stronger decay at the other tilts,
+pruned density regularity, and implications for natural density
+unresolved.
+
+\begin{thebibliography}{9}
+\bibitem{tao}
+Terence Tao, \emph{Almost all orbits of the Collatz map attain almost
+bounded values}, Forum of Mathematics, Pi \textbf{10} (2022),
+e12, 56 pp. Preprint posted in 2019, \href{https://arxiv.org/abs/1909.03562}
+{arXiv:1909.03562}, Proposition 1.17.
+\end{thebibliography}
+\section*{Acknowledgments}
+Prepared with help from GPT-6.2 Sol, GPT-6.2 Astra, and Gemini Neon.
+\end{document}
