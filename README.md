@@ -2,6 +2,8 @@
 
 Syed Abdur Rehman Ali · [ORCID 0009-0004-6611-2918](https://orcid.org/0009-0004-6611-2918)
 
+Archived on Zenodo · [DOI 10.5281/zenodo.24605430](https://doi.org/10.5281/zenodo.24605430)
+
 For independent positive geometric exponents of mean $\alpha>\log_2 3$, the depth-$d$ Syracuse law satisfies
 
 $$
