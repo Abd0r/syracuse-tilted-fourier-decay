@@ -1,0 +1,14 @@
+name = "syracuse_fourier"
+version = "0.1.0"
+defaultTargets = ["syracuse_fourier"]
+
+[[lean_lib]]
+name = "SyracuseFourier"
+
+[[lean_exe]]
+name = "syracuse_fourier"
+root = "Main"
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"

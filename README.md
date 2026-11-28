@@ -30,12 +30,25 @@ python verify/verify_theorem.py
 
 The script recomputes the interval inequalities from exact rational parameters and runs independent finite arithmetic controls. It requires no network access once the dependency is installed. The paper proves the structural and stopping-time lemmas and explains why the certified checks apply at every depth above the cutoff.
 
+### Lean 4 formalization
+
+A complete, `sorry`-free Lean 4 (`v4.37.0-rc1` + Mathlib4) formalization of Theorem 1 lives in [`lean/`](lean/). To build and verify it:
+
+```sh
+cd lean
+lake exe cache get
+lake build SyracuseFourier.MainTheorem
+```
+
+`SyracuseFourier.main_theorem` depends only on the standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
+
 ## Repository map
 
 | Path | Contents |
 |---|---|
 | [paper/main.pdf](paper/main.pdf) | Research note and proof |
 | [paper/main.tex](paper/main.tex) | Self-contained LaTeX source |
+| [lean/](lean/) | Lean 4 / Mathlib4 formalization of Theorem 1 (`Defs`, `Pairing`, `Escape`, `Induction`, `MainTheorem`) |
 | [verify/verify_theorem.py](verify/verify_theorem.py) | Certificate verifier and finite controls |
 | [verify/certificates.json](verify/certificates.json) | Rational parameters and outward bounds |
 | [MILESTONE_LOG.md](MILESTONE_LOG.md) | Technical record of the barriers tested |
